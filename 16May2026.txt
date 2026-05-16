@@ -1,0 +1,54 @@
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    FirstName VARCHAR(50),
+    LastName VARCHAR(50),
+    Major VARCHAR(50)
+);
+
+CREATE TABLE Courses (
+    CourseID INT PRIMARY KEY,
+    CourseName VARCHAR(100),
+    Credits INT
+);
+
+CREATE TABLE Enrollments (
+    EnrollmentID INT PRIMARY KEY,
+    StudentID INT,
+    CourseID INT,
+    Grade VARCHAR(2),
+    FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+    FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
+);
+
+
+
+INSERT INTO Students (StudentID, FirstName, LastName, Major)
+VALUES 
+    (1, 'Alice', 'Smith', 'Computer Science'),
+    (2, 'Bob', 'Johnson', 'Mathematics'),
+    (3, 'Charlie', 'Brown', 'Physics'),
+    (4, 'Diana', 'Prince', 'Engineering'),
+    (5, 'Evan', 'Wright', 'Computer Science');
+
+
+INSERT INTO Courses (CourseID, CourseName, Credits)
+VALUES 
+    (101, 'Introduction to Programming', 3),
+    (102, 'Calculus I', 4),
+    (103, 'Data Structures', 3),
+    (104, 'Physics for Engineers', 4),
+    (105, 'Database Management Systems', 3);
+
+INSERT INTO Enrollments (EnrollmentID, StudentID, CourseID, Grade)
+VALUES 
+    (1001, 1, 101, 'A'),
+    (1002, 1, 103, 'B'),
+    (1003, 2, 102, 'A'),
+    (1004, 3, 104, 'B'),
+    (1005, 5, 105, 'A');
+
+
+
+SELECT * FROM Students;
+SELECT * FROM Courses;
+SELECT * FROM Enrollments;
